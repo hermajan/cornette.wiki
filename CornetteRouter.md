@@ -2,13 +2,15 @@ You can use CornetteRouter for saving routes and your custom URLs to the databas
 
 
 ## Installation
+Setup [contributte/translation](https://github.com/contributte/translation) and [nettrine/orm](https://github.com/nettrine/orm).
+
 Include configuration in your `config.neon`:
 ```neon
 includes:
-	- %appDir%/../vendor/hermajan/cornette/src/Configs/router.neon
+	- %appDir%/../vendor/hermajan/cornette/src/Configs/config.neon
 ```
 
-Add it to your `RouteFactory` like this:
+Add router to your `RouteFactory` like this:
 ```php
 public function __construct(RouterService $routerService) {
 	$this->routerService = $routerService;
@@ -19,7 +21,7 @@ public function createRouter(): RouteList {
 }
 ```
 
-Add it to your `BasePresenter`:
+Add SlugControl to your `BasePresenter`:
 ```php
 /** @var SlugControl @inject */
 public $slugControl;
