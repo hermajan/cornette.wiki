@@ -12,6 +12,8 @@ includes:
 
 Add router to your `RouteFactory` like this:
 ```php
+use Cornette\Routers\{CornetteRouter, RouterService};
+
 public function __construct(RouterService $routerService) {
 	$this->routerService = $routerService;
 }
@@ -23,6 +25,8 @@ public function createRouter(): RouteList {
 
 Add SlugControl to your `BasePresenter`:
 ```php
+use Cornette\Components\SlugControl;
+
 /** @var SlugControl @inject */
 public $slugControl;
 
